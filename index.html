@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinag Manga | Mga kuwentong manga sa wikang Tagalog</title>
+<meta name="description" content="Mga orihinal na manga mula sa Japan, isinulat at isinalin sa Tagalog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0f3d24;
+  --leaf:#1f7a3f;
+  --lime:#a8d672;
+  --mist:#eef6e2;
+  --sun:#f6c026;
+  --red:#c8372d;
+  --ink:#16261c;
+  --head:"Baloo 2","Hiragino Maru Gothic ProN",sans-serif;
+  --body:"Nunito","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--mist);line-height:1.8;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* banig: woven mat band, the one signature element */
+.banig{height:30px;background-color:var(--leaf);
+  background-image:linear-gradient(45deg,var(--sun) 25%,transparent 25%,transparent 75%,var(--sun) 75%),
+                   linear-gradient(45deg,var(--sun) 25%,transparent 25%,transparent 75%,var(--sun) 75%);
+  background-size:30px 30px;background-position:0 0,15px 15px;
+  border-block:4px solid var(--red)}
+
+header{background:var(--deep);color:#fff}
+.bar{max-width:1040px;margin:auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.6rem;text-decoration:none;color:var(--sun);line-height:1}
+nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
+nav a{display:block;padding:6px 14px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.95rem}
+nav a:hover{background:var(--leaf)}
+nav a[aria-current="page"]{background:var(--sun);color:var(--deep)}
+
+.hero{background:var(--leaf);color:#fff;overflow:hidden}
+.hero-in{max-width:1040px;margin:auto;padding:56px 20px 64px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(2.4rem,6vw,4rem);line-height:1.1;margin-bottom:16px}
+.hero p{max-width:34em;font-size:1.1rem}
+.btns{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 24px;border-radius:99px;font-weight:700;text-decoration:none;font-family:var(--head);font-size:1.05rem}
+.btn.main{background:var(--sun);color:var(--deep)}
+.btn.sub{border:2px solid #fff}
+.btn:hover{transform:translateY(-2px)}
+.sunwrap{justify-self:center;width:min(300px,72vw);aspect-ratio:1;border-radius:50%;background:var(--deep);display:grid;place-items:center;box-shadow:0 0 0 10px var(--lime)}
+.sunwrap svg{width:86%;animation:turn 90s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+main{max-width:1040px;margin:auto;padding:0 20px}
+section{padding:56px 0 8px}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,4vw,2.1rem);color:var(--deep);line-height:1.2;margin-bottom:14px}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.about p+p{margin-top:12px}
+.facts{list-style:none;padding:0;border-left:6px solid var(--sun);padding-left:20px}
+.facts li{padding:6px 0;font-weight:600}
+
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+.work{background:#fff;border-radius:6px 28px 6px 28px;padding:22px;border-top:8px solid var(--leaf)}
+.work:nth-child(2){border-top-color:var(--sun)}
+.work:nth-child(3){border-top-color:var(--red)}
+.work h3{font-family:var(--head);font-size:1.25rem;line-height:1.3;margin-bottom:6px}
+.work p{font-size:.95rem}
+.soon{display:inline-block;margin-top:10px;padding:2px 12px;border-radius:99px;background:var(--mist);font-weight:700;font-size:.85rem;color:var(--leaf)}
+
+.log{background:var(--deep);color:#fff;border-radius:28px;padding:30px 32px;margin-top:56px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.log h2{color:var(--sun);margin-bottom:6px}
+.log p{max-width:36em}
+
+footer{margin-top:64px;background:var(--deep);color:#d9ecd0;text-align:center;padding:26px 20px;font-size:.95rem}
+footer a{color:var(--sun)}
+
+@media (max-width:760px){
+  .hero-in,.about,.works{grid-template-columns:1fr}
+  .sunwrap{order:-1;width:min(200px,60vw)}
+  .hero-in{padding-top:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sunwrap svg{animation:none}
+  html{scroll-behavior:auto}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Sinag Manga</a>
+    <nav aria-label="Pangunahing menu">
+      <ul>
+        <li><a href="index.html" aria-current="page">Tahanan</a></li>
+        <li><a href="translation.html">Talaan ng Salin</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="gallery.html">Galeriya</a></li>
+        <li><a href="contact.html">Makipag-ugnayan</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="banig" aria-hidden="true"></div>
+
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Mga kuwentong manga, para sa mga Pilipino</h1>
+      <p>Kumusta! Ako si Azalea, isang manga artist sa Japan. Dito ko ibinabahagi ang mga orihinal kong manga at ilustrasyon sa wikang Tagalog, kasama ang talaan ng mga isinasalin ko.</p>
+      <div class="btns">
+        <a class="btn main" href="gallery.html">Tingnan ang galeriya</a>
+        <a class="btn sub" href="translation.html">Basahin ang talaan ng salin</a>
+      </div>
+    </div>
+    <div class="sunwrap" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <g stroke="#f6c026" stroke-width="7" stroke-linecap="round">
+          <line x1="100" y1="12" x2="100" y2="48"/>
+          <line x1="100" y1="12" x2="100" y2="48" transform="rotate(45 100 100)"/>
+          <line x1="100" y1="12" x2="100" y2="48" transform="rotate(90 100 100)"/>
+          <line x1="100" y1="12" x2="100" y2="48" transform="rotate(135 100 100)"/>
+          <line x1="100" y1="12" x2="100" y2="48" transform="rotate(180 100 100)"/>
+          <line x1="100" y1="12" x2="100" y2="48" transform="rotate(225 100 100)"/>
+          <line x1="100" y1="12" x2="100" y2="48" transform="rotate(270 100 100)"/>
+          <line x1="100" y1="12" x2="100" y2="48" transform="rotate(315 100 100)"/>
+        </g>
+        <circle cx="100" cy="100" r="40" fill="#f6c026"/>
+        <circle cx="100" cy="100" r="40" fill="none" stroke="#c8372d" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+<div class="banig" aria-hidden="true"></div>
+
+<main>
+  <section id="tungkol">
+    <h2>Tungkol sa site na ito</h2>
+    <div class="about">
+      <div>
+        <p>Ang Sinag Manga ay tahanan ng mga manga na gawa ko sa Yokohama. Ang “sinag” ay liwanag ng araw, at iyon ang gusto kong maabot: ang mga kuwentong galing Japan na mababasa mo sa sarili mong wika.</p>
+        <p>Nag-aaral din ako ng pagsasalin mula Japanese at English, kaya dito ko rin itatala ang bawat salin at ang mga natutunan ko.</p>
+      </div>
+      <ul class="facts">
+        <li>Manga artist at ilustrador sa Japan</li>
+        <li>Nag-aaral ng pagsasalin</li>
+        <li>Mga bagong kabanata, hatid dito at sa blog</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="bago">
+    <h2>Mga bagong labas</h2>
+    <p>Ito ang mga lalagyan ng susunod na ilalathala. Palitan ang pamagat at buod kapag handa na ang mga kabanata.</p>
+    <div class="works">
+      <article class="work">
+        <h3>Pamagat ng manga 1</h3>
+        <p>Maikling buod ng kuwento sa Tagalog.</p>
+        <span class="soon">Malapit na</span>
+      </article>
+      <article class="work">
+        <h3>Pamagat ng manga 2</h3>
+        <p>Maikling buod ng kuwento sa Tagalog.</p>
+        <span class="soon">Malapit na</span>
+      </article>
+      <article class="work">
+        <h3>Pamagat ng manga 3</h3>
+        <p>Maikling buod ng kuwento sa Tagalog.</p>
+        <span class="soon">Malapit na</span>
+      </article>
+    </div>
+  </section>
+
+  <div class="log">
+    <div>
+      <h2>Talaan ng Salin</h2>
+      <p>Dito nakalista kung anong manga ang isinalin ko sa Tagalog, kailan, at anong mga salita ang mahirap isalin.</p>
+    </div>
+    <a class="btn main" href="translation.html">Buksan ang talaan</a>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Azalea Creative Room · Sinag Manga</p>
+  <p><a href="contact.html">Sumulat sa akin</a></p>
+</footer>
+
+</body>
+</html>
