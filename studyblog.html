@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勉強のひとことブログ | Sinag Manga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0f3d24;--leaf:#1f7a3f;--lime:#a8d672;--mist:#eef6e2;
+  --sun:#f6c026;--red:#c8372d;--ink:#16261c;--line:#d3e5bd;
+  --head:"Baloo 2","Hiragino Maru Gothic ProN",sans-serif;
+  --body:"Nunito","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--mist);line-height:1.8;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+.banig{height:30px;background-color:var(--leaf);
+  background-image:linear-gradient(45deg,var(--sun) 25%,transparent 25%,transparent 75%,var(--sun) 75%),
+                   linear-gradient(45deg,var(--sun) 25%,transparent 25%,transparent 75%,var(--sun) 75%);
+  background-size:30px 30px;background-position:0 0,15px 15px;border-block:4px solid var(--red)}
+
+header{background:var(--deep);color:#fff}
+.bar{max-width:1040px;margin:auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.6rem;text-decoration:none;color:var(--sun);line-height:1}
+nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
+nav a{display:block;padding:6px 14px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.95rem}
+nav a:hover{background:var(--leaf)}
+nav a[aria-current="page"]{background:var(--sun);color:var(--deep)}
+
+.title{background:var(--leaf);color:#fff;text-align:center;padding:40px 20px 44px}
+.title h1{font-family:var(--head);font-weight:800;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.2}
+.title p{margin-top:8px;opacity:.92}
+
+.container{max-width:760px;margin:44px auto 70px;padding:0 20px;display:flex;flex-direction:column;gap:22px}
+.back{align-self:flex-start;font-weight:700;color:var(--leaf);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-color:var(--leaf)}
+
+.entry{background:#fff;border:2px solid var(--deep);border-radius:6px 26px 6px 26px;overflow:hidden}
+.entry-date{background:var(--sun);color:var(--deep);border-bottom:2px solid var(--deep);padding:8px 20px;font-family:var(--head);font-weight:800;letter-spacing:.12em}
+.entry-body{padding:18px 22px 22px;font-size:.98rem}
+.entry-body strong{color:var(--red)}
+
+.divider{display:flex;align-items:center;gap:12px;color:var(--leaf);opacity:.6}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--leaf) 0 6px,transparent 6px 12px)}
+
+footer{background:var(--deep);color:#d9ecd0;text-align:center;padding:26px 20px;font-size:.95rem}
+footer a{color:var(--sun)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Sinag Manga</a>
+    <nav aria-label="Pangunahing menu">
+      <ul>
+        <li><a href="index.html">Tahanan</a></li>
+        <li><a href="translation.html" aria-current="page">Talaan ng Salin</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="gallery.html">Galeriya</a></li>
+        <li><a href="contact.html">Makipag-ugnayan</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="banig" aria-hidden="true"></div>
+
+<div class="title">
+  <h1>✍️ 勉強のひとことブログ</h1>
+  <p>Pang-araw-araw na tala sa pag-aaral — 日々の勉強メモ</p>
+</div>
+<div class="banig" aria-hidden="true"></div>
+
+<div class="container">
+
+  <a class="back" href="translation.html">← Talaan ng Salin に戻る</a>
+
+  <div class="entry">
+    <div class="entry-date">2026 · 12 · 13</div>
+    <div class="entry-body">
+      <p>日記の内容をここに書く。<strong>強調したい言葉</strong>は strong で囲むと赤くなる。</p>
+    </div>
+  </div>
+
+  <div class="divider" aria-hidden="true">•</div>
+
+  <div class="entry">
+    <div class="entry-date">2026 · 12 · 12</div>
+    <div class="entry-body">
+      <p>ふたつ目のひとことの例。タガログ語の勉強で気づいたことや、翻訳で迷ったことをここにメモする。</p>
+    </div>
+  </div>
+
+  <!-- 追加エントリーはここにコピペで増やす -->
+  <!--
+  <div class="divider" aria-hidden="true">•</div>
+  <div class="entry">
+    <div class="entry-date">2026 · MM · DD</div>
+    <div class="entry-body">
+      <p>日記の内容をここに書く。</p>
+    </div>
+  </div>
+  -->
+
+</div>
+
+<footer>
+  <p>&copy; 2026 Azalea Creative Room · Sinag Manga</p>
+  <p><a href="contact.html">Sumulat sa akin</a></p>
+</footer>
+
+</body>
+</html>
