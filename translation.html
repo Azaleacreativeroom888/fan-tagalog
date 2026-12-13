@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talaan ng Salin | Sinag Manga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0f3d24;--leaf:#1f7a3f;--lime:#a8d672;--mist:#eef6e2;
+  --sun:#f6c026;--red:#c8372d;--ink:#16261c;--line:#d3e5bd;
+  --head:"Baloo 2","Hiragino Maru Gothic ProN",sans-serif;
+  --body:"Nunito","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--mist);line-height:1.8;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+.banig{height:30px;background-color:var(--leaf);
+  background-image:linear-gradient(45deg,var(--sun) 25%,transparent 25%,transparent 75%,var(--sun) 75%),
+                   linear-gradient(45deg,var(--sun) 25%,transparent 25%,transparent 75%,var(--sun) 75%);
+  background-size:30px 30px;background-position:0 0,15px 15px;border-block:4px solid var(--red)}
+
+header{background:var(--deep);color:#fff}
+.bar{max-width:1040px;margin:auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.6rem;text-decoration:none;color:var(--sun);line-height:1}
+nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
+nav a{display:block;padding:6px 14px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.95rem}
+nav a:hover{background:var(--leaf)}
+nav a[aria-current="page"]{background:var(--sun);color:var(--deep)}
+
+.title{background:var(--leaf);color:#fff;text-align:center;padding:40px 20px 44px}
+.title h1{font-family:var(--head);font-weight:800;font-size:clamp(2rem,5vw,3rem);line-height:1.15}
+.title p{margin-top:8px;opacity:.92}
+
+.layout{max-width:1040px;margin:44px auto 70px;padding:0 20px;display:flex;gap:32px;align-items:flex-start}
+.main-col{flex:3;min-width:0}
+.sidebar-col{flex:1;min-width:210px;position:sticky;top:20px}
+
+.back{display:inline-block;margin-bottom:22px;font-weight:700;color:var(--leaf);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-color:var(--leaf)}
+
+.note{background:#fff;border:2px solid var(--line);border-radius:6px 26px 6px 26px;margin-bottom:28px;overflow:hidden}
+.note-head{background:var(--deep);color:#fff;padding:16px 22px;display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--deep);font-family:var(--head);font-weight:800;display:grid;place-items:center}
+.jp{font-size:1.1rem;line-height:1.6}
+.jp small{display:block;font-size:.82rem;opacity:.7;margin-top:2px}
+.tl{background:var(--leaf);color:#fff;padding:14px 22px;font-family:var(--head);font-weight:600;font-size:1.2rem;line-height:1.5;border-top:3px solid var(--sun)}
+.tl small{display:block;font-family:var(--body);font-weight:700;font-size:.8rem;color:var(--lime)}
+
+details summary{cursor:pointer;padding:12px 22px;font-weight:700;color:var(--deep);list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"▼";font-size:.7rem;align-self:center;transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+summary:hover{background:var(--mist)}
+.body{padding:6px 22px 20px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:4px 18px;padding:12px 0;border-top:1px dashed var(--line)}
+.row:first-child{border-top:0}
+.w{font-family:var(--head);font-weight:800;color:var(--leaf);font-size:1.05rem;line-height:1.4}
+.d{font-size:.95rem;line-height:1.75}
+.tag{display:inline-block;background:var(--mist);color:var(--deep);border-radius:99px;font-size:.75rem;font-weight:700;padding:0 10px;margin-left:4px}
+.ref{opacity:.7;font-size:.88rem}
+
+.side{background:#fff;border:2px solid var(--line);border-radius:6px 26px 6px 26px;padding:20px 20px 12px;border-top:8px solid var(--sun)}
+.side h3{font-family:var(--head);color:var(--deep);font-size:1.15rem;margin-bottom:8px}
+.sidebar-link{display:block;padding:10px 6px;text-decoration:none;font-weight:700;color:var(--deep);border-bottom:1px dashed var(--line)}
+.sidebar-link:last-child{border-bottom:0}
+.sidebar-link::before{content:"▶ ";font-size:.65rem;color:var(--red)}
+.sidebar-link:hover{color:var(--leaf);background:var(--mist)}
+
+footer{background:var(--deep);color:#d9ecd0;text-align:center;padding:26px 20px;font-size:.95rem}
+footer a{color:var(--sun)}
+
+@media (max-width:760px){
+  .layout{flex-direction:column}
+  .sidebar-col{width:100%;position:static}
+  .row{grid-template-columns:1fr}
+  .note-head{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Sinag Manga</a>
+    <nav aria-label="Pangunahing menu">
+      <ul>
+        <li><a href="index.html">Tahanan</a></li>
+        <li><a href="translation.html" aria-current="page">Talaan ng Salin</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="gallery.html">Galeriya</a></li>
+        <li><a href="contact.html">Makipag-ugnayan</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="banig" aria-hidden="true"></div>
+
+<div class="title">
+  <h1>Talaan ng Salin</h1>
+  <p>Orihinal na diyalogo → saling Tagalog + pagsusuri ng salita at gramatika</p>
+</div>
+<div class="banig" aria-hidden="true"></div>
+
+<div class="layout">
+
+  <div class="main-col">
+    <a class="back" href="index.html">← Tahanan</a>
+
+    <!-- NOTE 0: 小説翻訳 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">★</div>
+        <div class="jp">「私の人生は、その瞬間から始まったような気がする。」<small>小説翻訳 / Pagsasalin ng nobela</small></div>
+      </div>
+      <div class="tl"><small>Tagalog</small>“Pakiramdam ko, nagsimula ang buhay ko sa sandaling iyon.”</div>
+      <details open>
+        <summary>🔍 Pagsusuri ng salita at gramatika</summary>
+        <div class="body">
+          <div class="row">
+            <div class="w">Pakiramdam ko</div>
+            <div class="d">「私は〜という気がする」<br>
+              <em>pakiramdam</em> = 感じ・気持ち ／ <em>ko</em> = 私の・私が<br>
+              <span class="ref">文頭に置くと「〜な気がする」というやわらかい言い方になる。</span></div>
+          </div>
+          <div class="row">
+            <div class="w">nagsimula</div>
+            <div class="d">「始まった」<br>
+              語根 <em>simula</em>（始まり）＋ <em>nag-</em>。完了形。<span class="tag">aspektong perpektibo</span><br>
+              <span class="ref">未然形は <em>magsisimula</em>（始まるだろう）。</span></div>
+          </div>
+          <div class="row">
+            <div class="w">ang buhay ko</div>
+            <div class="d">「私の人生は」<br>
+              <em>ang</em> = 主題を示す標識 ／ <em>buhay</em> = 人生・命 ／ <em>ko</em> = 私の<br>
+              <span class="ref">所有を表す <em>ko</em> は名詞のあとに置く。</span></div>
+          </div>
+          <div class="row">
+            <div class="w">sa sandaling iyon</div>
+            <div class="d">「その瞬間に」<br>
+              <em>sa</em> = 〜に ／ <em>sandali</em> = 瞬間 ／ <em>-ng</em> = つなぎの語尾 ／ <em>iyon</em> = それ・あの<br>
+              <span class="ref">名詞と修飾語は <em>na</em> または <em>-ng</em> でつなぐ。</span></div>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <!-- NOTE 1 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">1</div>
+        <div class="jp">「よし！河童を捕まえて一攫千金目指すぞ！」<small>Orihinal / Diyalogong Hapones</small></div>
+      </div>
+      <div class="tl"><small>Tagalog</small>“Sige! Manghuhuli ako ng kappa at yayaman ako sa isang iglap!”</div>
+      <details open>
+        <summary>🔍 Pagsusuri ng salita at gramatika</summary>
+        <div class="body">
+          <div class="row">
+            <div class="w">Sige!</div>
+            <div class="d">「よし！」「よっしゃ！」<br>
+              <span class="ref">「いいよ」「行こう」にも使える万能のかけ声。</span></div>
+          </div>
+          <div class="row">
+            <div class="w">Manghuhuli ako</div>
+            <div class="d">「捕まえるぞ」<br>
+              語根 <em>huli</em>（捕らえる）＋ <em>mang-</em>。未然形は最初の音節を重ねて <em>hu-huli</em> となる。<span class="tag">aspektong kontemplatibo</span><br>
+              <em>ako</em> = 私は<br>
+              <span class="ref">「何かを狩る・捕りにいく」という動作は <em>mang-</em> 動詞で表すことが多い。</span></div>
+          </div>
+          <div class="row">
+            <div class="w">ng kappa</div>
+            <div class="d">「河童を」<br>
+              <em>ng</em> = 特定されていない目的語を示す標識。<br>
+              日本文化の語なので <em>kappa</em> のまま使うのが自然。<br>
+              <span class="ref">必要なら <em>ggawa-gawang nilalang sa Japan</em>（日本の伝説の生き物）と注記できる。</span></div>
+          </div>
+          <div class="row">
+            <div class="w">at yayaman ako</div>
+            <div class="d">「そして金持ちになる」<br>
+              <em>at</em> = そして ／ 語根 <em>yaman</em>（富）＋ <em>-um-</em> ＝ 金持ちになる。未然形で <em>yayaman</em>。<span class="tag">aspektong kontemplatibo</span></div>
+          </div>
+          <div class="row">
+            <div class="w">sa isang iglap</div>
+            <div class="d">「一瞬で」「一気に」＝「一攫千金」のニュアンス<br>
+              <em>iglap</em> = まばたき・一瞬 ／ <em>isa</em> = 1つの<br>
+              <span class="ref">自然なタガログ語の慣用表現。</span></div>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <!-- NOTE 2 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">2</div>
+        <div class="jp">「借金作ってなにしてるの？」<small>Orihinal / Diyalogong Hapones</small></div>
+      </div>
+      <div class="tl"><small>Tagalog</small>“Nagkautang ka, tapos ano ang ginagawa mo?”</div>
+      <details open>
+        <summary>🔍 Pagsusuri ng salita at gramatika</summary>
+        <div class="body">
+          <div class="row">
+            <div class="w">Nagkautang</div>
+            <div class="d">「借金ができた」<br>
+              語根 <em>utang</em>（借金）＋ <em>nagka-</em>（〜を持つようになる）。完了形。<span class="tag">aspektong perpektibo</span><br>
+              <span class="ref">「自分で借りた」なら <em>nangutang</em> になる。ここは「作ってしまった」の意味で <em>nagka-</em>。</span></div>
+          </div>
+          <div class="row">
+            <div class="w">ka</div>
+            <div class="d">「あなたは」<br>
+              短い代名詞は文の最初の語のあとに置かれる。<span class="tag">klitik</span><br>
+              <span class="ref"><em>Ikaw</em> を使うと「おまえこそ」と強調される。</span></div>
+          </div>
+          <div class="row">
+            <div class="w">tapos</div>
+            <div class="d">「それで」「そのうえ」<br>
+              <span class="ref">口語で、文をつなぐのによく使う。</span></div>
+          </div>
+          <div class="row">
+            <div class="w">ano ang ginagawa mo?</div>
+            <div class="d">「何をしているの？」<br>
+              <em>ano</em> = 何 ／ <em>ginagawa</em> = <em>gawin</em>（する）の進行形 ／ <em>mo</em> = あなたが<span class="tag">aspektong kontemplatibo</span><br>
+              <span class="ref"><em>mo</em> は「あなたの・あなたが」。動作の主語は文末に置く。</span></div>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <!-- NOTE 3 -->
+    <article class="note">
+      <div class="note-head">
+        <div class="num">3</div>
+        <div class="jp">「あんたなんか人間じゃない」<small>Orihinal / Diyalogong Hapones</small></div>
+      </div>
+      <div class="tl"><small>Tagalog</small>“Hindi ka man lang tao.”</div>
+      <details open>
+        <summary>🔍 Pagsusuri ng salita at gramatika</summary>
+        <div class="body">
+          <div class="row">
+            <div class="w">Hindi</div>
+            <div class="d">「〜ではない」<span class="tag">negasyon</span><br>
+              <span class="ref">名詞・形容詞の否定に使う。動詞の否定は <em>hindi</em> のほか、命令では <em>huwag</em>。</span></div>
+          </div>
+          <div class="row">
+            <div class="w">ka</div>
+            <div class="d">「おまえは」<br>
+              <em>hindi</em> のあとに入るので語順は <em>Hindi ka</em>（×<em>Hindi tao ka</em>）。</div>
+          </div>
+          <div class="row">
+            <div class="w">man lang</div>
+            <div class="d">「〜ですらない」「〜さえ」<br>
+              否定文で使うと「それすらない」という強い否定になる。</div>
+          </div>
+          <div class="row">
+            <div class="w">tao</div>
+            <div class="d">「人間・人」<span class="tag">pangngalan</span></div>
+          </div>
+          <div class="row">
+            <div class="w">⚠️ 「あんた」の訳し方</div>
+            <div class="d">日本語の「あんた」は乱暴な言い方だが、タガログ語の <em>ka</em> / <em>ikaw</em> に敬意の段階はない。<br>
+              その分、<em>man lang</em> や言い方の強さで怒りを出す。</div>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 追加ノートはここにコピペで増やす -->
+
+  </div>
+
+  <aside class="sidebar-col">
+    <div class="side">
+      <h3>📂 メニュー</h3>
+      <a class="sidebar-link" href="grammar.html">文法ノート</a>
+      <a class="sidebar-link" href="novel.html">小説翻訳</a>
+      <a class="sidebar-link" href="studyblog.html">勉強のひとことブログ</a>
+      <a class="sidebar-link" href="dictionary.html">辞書</a>
+    </div>
+  </aside>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 Azalea Creative Room · Sinag Manga</p>
+  <p><a href="contact.html">Sumulat sa akin</a></p>
+</footer>
+
+</body>
+</html>
